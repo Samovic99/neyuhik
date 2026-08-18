@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YUHIK LIMITED — Reliable. Sustainable. Locally Empowering.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g900:#0D2B1A;--g800:#153D24;--g700:#1A6B3C;--g600:#2A8A50;
+  --g500:#3CAF68;--g400:#6FCA90;--g300:#A8E2BC;--g100:#E8F5EE;--g50:#F2FAF5;
+  --gold:#C8A028;--white:#fff;--off:#F8FAF8;
+  --td:#111A14;--tm:#3A4A3E;--tmid:#6B7D70;
+  --border:rgba(26,107,60,0.15);--sp:clamp(60px,8vw,120px);
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--off);color:var(--td);overflow-x:hidden}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,60px);height:76px;background:rgba(13,43,26,0.96);backdrop-filter:blur(16px);border-bottom:1px solid rgba(108,202,144,0.15)}
+
+/* LOGO SLOT */
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-img-wrap{width:44px;height:44px;border-radius:10px;background:rgba(108,202,144,0.12);border:1.5px dashed rgba(108,202,144,0.4);display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;position:relative;transition:border-color .2s}
+.logo-img-wrap:hover{border-color:var(--g400)}
+.logo-img-wrap img{width:100%;height:100%;object-fit:contain;display:none}
+.logo-placeholder{font-size:9px;color:rgba(108,202,144,0.6);letter-spacing:.5px;text-align:center;line-height:1.3;padding:4px;pointer-events:none}
+.logo-text{font-family:'Bebas Neue',sans-serif;font-size:26px;color:#fff;letter-spacing:2px;line-height:1}
+.logo-tagline{font-size:9px;color:rgba(255,255,255,0.35);letter-spacing:1.5px;text-transform:uppercase;line-height:1;margin-top:1px}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:pulse 2.5s infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.7)}}
+
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:rgba(255,255,255,.72);text-decoration:none;font-size:14px;font-weight:500;letter-spacing:.4px;transition:color .2s}
+.nav-links a:hover{color:var(--g400)}
+.nav-cta{background:var(--g600)!important;color:#fff!important;padding:9px 22px;border-radius:7px;transition:background .2s!important}
+.nav-cta:hover{background:var(--g500)!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none}
+.hamburger span{display:block;width:24px;height:2px;background:#fff;border-radius:2px}
+.mob{display:none;position:fixed;top:76px;left:0;right:0;background:var(--g900);padding:20px 24px;z-index:199;flex-direction:column;gap:4px}
+.mob.open{display:flex}
+.mob a{color:rgba(255,255,255,.8);text-decoration:none;padding:12px 0;font-size:15px;border-bottom:1px solid rgba(255,255,255,.08)}
+@media(max-width:768px){.nav-links{display:none}.hamburger{display:flex}}
+
+/* ── HERO ── */
+#hero{min-height:100vh;position:relative;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(20px,5vw,80px);overflow:hidden}
+/* The real hero photo — much less overlay so it actually shows */
+.hero-photo{position:absolute;inset:0;z-index:0}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+/* Gradient overlay: darker on left for text legibility, lighter on right to reveal photo */
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(100deg,rgba(13,43,26,.88) 0%,rgba(13,43,26,.65) 45%,rgba(13,43,26,.25) 100%);z-index:1}
+.hero-grid-lines{position:absolute;inset:0;z-index:2;background-image:linear-gradient(rgba(108,202,144,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(108,202,144,.035) 1px,transparent 1px);background-size:60px 60px}
+.hero-content{position:relative;z-index:3;max-width:680px;padding-top:76px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(108,202,144,.14);border:1px solid rgba(108,202,144,.3);color:var(--g400);font-size:11.5px;font-weight:600;letter-spacing:2px;padding:6px 14px;border-radius:20px;text-transform:uppercase;margin-bottom:26px;animation:fadeUp .8s ease both}
+.edot{width:6px;height:6px;border-radius:50%;background:var(--g400)}
+h1.hero-title{font-family:'DM Serif Display',serif;font-size:clamp(42px,6.5vw,84px);line-height:1.06;color:#fff;margin-bottom:24px;animation:fadeUp .8s .1s ease both}
+h1.hero-title em{font-style:italic;color:var(--g400)}
+.hero-sub{font-size:clamp(15px,1.8vw,18px);color:rgba(255,255,255,.62);line-height:1.75;max-width:500px;margin-bottom:40px;font-weight:300;animation:fadeUp .8s .2s ease both}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;animation:fadeUp .8s .3s ease both}
+.btn-p{background:var(--g600);color:#fff;padding:14px 30px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;border:2px solid var(--g600);transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+.btn-p:hover{background:var(--g500);border-color:var(--g500)}
+.btn-g{background:transparent;color:rgba(255,255,255,.82);padding:14px 30px;border-radius:8px;font-weight:500;font-size:15px;text-decoration:none;border:1.5px solid rgba(255,255,255,.25);transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+.btn-g:hover{border-color:rgba(255,255,255,.55);color:#fff}
+.hero-stats{margin-top:auto;display:flex;gap:36px;flex-wrap:wrap;border-top:1px solid rgba(108,202,144,.18);padding:28px 0 40px;position:relative;z-index:3;animation:fadeUp .8s .4s ease both}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:40px;color:#fff;line-height:1;letter-spacing:1px}
+.stat-num span{color:var(--gold)}
+.stat-lbl{font-size:11px;color:rgba(255,255,255,.4);letter-spacing:.5px;margin-top:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── MARQUEE ── */
+.marquee-wrap{background:var(--g700);padding:13px 0;overflow:hidden}
+.marquee-track{display:flex;gap:56px;animation:marquee 24s linear infinite;width:max-content}
+.marquee-item{white-space:nowrap;font-size:12.5px;font-weight:600;letter-spacing:2px;color:rgba(255,255,255,.7);text-transform:uppercase;display:flex;align-items:center;gap:18px}
+.marquee-item::after{content:'✦';color:var(--gold);font-size:9px}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── SECTION SHARED ── */
+section{padding:var(--sp) clamp(20px,5vw,80px);position:relative}
+.sec-label{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--g700);margin-bottom:14px}
+.sec-label::before{content:'';display:block;width:22px;height:2px;background:var(--g600)}
+h2.sec-title{font-family:'DM Serif Display',serif;font-size:clamp(30px,4.5vw,52px);line-height:1.12;color:var(--g900);margin-bottom:18px}
+.sec-body{font-size:16.5px;color:var(--tm);line-height:1.78;font-weight:300;max-width:620px}
+
+/* ── SECTION HEADER BANNERS (photo backgrounds) ── */
+.sec-header-photo{position:relative;padding:80px clamp(20px,5vw,80px) 60px;overflow:hidden}
+.sec-header-photo .shp-img{position:absolute;inset:0;z-index:0}
+.sec-header-photo .shp-img img{width:100%;height:100%;object-fit:cover;display:block}
+.sec-header-photo .shp-overlay{position:absolute;inset:0;z-index:1}
+.sec-header-photo .shp-content{position:relative;z-index:2}
+/* dark overlay variants */
+.shp-dark .shp-overlay{background:linear-gradient(135deg,rgba(13,43,26,.92) 0%,rgba(13,43,26,.7) 100%)}
+.shp-mid .shp-overlay{background:linear-gradient(135deg,rgba(13,43,26,.82) 0%,rgba(13,43,26,.55) 100%)}
+.shp-light .shp-overlay{background:linear-gradient(135deg,rgba(13,43,26,.72) 0%,rgba(13,43,26,.4) 100%)}
+/* inverted for white-bg sections */
+.shp-white .shp-overlay{background:linear-gradient(135deg,rgba(248,250,248,.95) 0%,rgba(248,250,248,.80) 100%)}
+.shp-white .sec-label{color:var(--g700)}
+.shp-white .sec-label::before{background:var(--g600)}
+.shp-white h2.sec-title{color:var(--g900)}
+.shp-white .sec-body{color:var(--tm)}
+/* dark header overrides */
+.shp-dark .sec-label,.shp-mid .sec-label,.shp-light .sec-label{color:var(--g400)}
+.shp-dark .sec-label::before,.shp-mid .sec-label::before,.shp-light .sec-label::before{background:var(--g400)}
+.shp-dark h2.sec-title,.shp-mid h2.sec-title,.shp-light h2.sec-title{color:#fff}
+.shp-dark .sec-body,.shp-mid .sec-body,.shp-light .sec-body{color:rgba(255,255,255,.6)}
+
+/* ── ABOUT ── */
+#about{background:#fff;padding-top:0}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;padding:60px clamp(20px,5vw,80px) var(--sp)}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr;gap:36px;padding:40px clamp(20px,5vw,80px) 60px}}
+.about-photo{border-radius:20px;overflow:hidden;position:relative;aspect-ratio:4/3}
+.about-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.about-photo:hover img{transform:scale(1.04)}
+.about-badge{position:absolute;bottom:22px;left:22px;background:rgba(13,43,26,.9);backdrop-filter:blur(10px);border:1px solid rgba(108,202,144,.25);border-radius:12px;padding:14px 18px}
+.about-badge-num{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--g400);line-height:1}
+.about-badge-lbl{font-size:10px;color:rgba(255,255,255,.5);letter-spacing:1px;text-transform:uppercase}
+.mv-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+@media(max-width:560px){.mv-grid{grid-template-columns:1fr}}
+.mv-card{background:var(--g50);border:1px solid var(--border);border-radius:12px;padding:20px}
+.mv-card h4{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--g600);margin-bottom:8px}
+.mv-card p{font-size:13.5px;color:var(--tm);line-height:1.65}
+
+/* ── SERVICES ── */
+#services{padding:0}
+.svc-content{padding:60px clamp(20px,5vw,80px) var(--sp);background:var(--g900)}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;margin-top:52px;border:1px solid rgba(108,202,144,.1);border-radius:16px;overflow:hidden}
+.svc-card{background:rgba(255,255,255,.03);padding:34px 26px;border-right:1px solid rgba(108,202,144,.08);border-bottom:1px solid rgba(108,202,144,.08);transition:background .3s}
+.svc-card:hover{background:rgba(108,202,144,.07)}
+.svc-illus{width:100%;height:106px;margin-bottom:20px;display:flex;align-items:center;justify-content:center}
+.svc-card h3{font-size:16px;font-weight:600;color:#fff;margin-bottom:9px;line-height:1.3}
+.svc-card p{font-size:13px;color:rgba(255,255,255,.42);line-height:1.65}
+
+/* ── TRACK RECORD ── */
+#track{padding:0}
+.track-content{padding:60px clamp(20px,5vw,80px) var(--sp);background:var(--off)}
+.track-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-top:52px}
+.track-card{background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.track-card:hover{transform:translateY(-5px);box-shadow:0 18px 50px rgba(26,107,60,.1)}
+.track-card.featured{background:var(--g900);border-color:var(--g700);grid-column:span 2}
+@media(max-width:700px){.track-card.featured{grid-column:span 1}}
+.tc-img{width:100%;object-fit:cover;display:block}
+.tc-body{padding:26px}
+.tc-stat{font-family:'Bebas Neue',sans-serif;font-size:52px;line-height:1;color:var(--g700);margin-bottom:6px}
+.track-card.featured .tc-stat{color:var(--g400)}
+.tc-body h3{font-size:15.5px;font-weight:600;color:var(--td);margin-bottom:8px}
+.track-card.featured .tc-body h3{color:#fff}
+.tc-body p{font-size:13.5px;color:var(--tmid);line-height:1.65}
+.track-card.featured .tc-body p{color:rgba(255,255,255,.45)}
+.tc-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.tag{background:var(--g100);color:var(--g700);font-size:10.5px;font-weight:600;letter-spacing:.4px;padding:4px 11px;border-radius:20px}
+.track-card.featured .tag{background:rgba(108,202,144,.12);color:var(--g400)}
+
+/* ── PAYGOPS ── */
+#paygops{padding:0}
+.paygops-content{padding:60px clamp(20px,5vw,80px) var(--sp);background:#fff}
+.paygops-layout{display:grid;grid-template-columns:1fr 1.2fr;gap:72px;align-items:center;margin-top:52px}
+@media(max-width:860px){.paygops-layout{grid-template-columns:1fr;gap:36px}}
+.pf-list{margin-top:28px}
+.pf-item{display:flex;gap:14px;padding:18px 0;border-bottom:1px solid var(--border)}
+.pf-item:last-child{border-bottom:none}
+.pf-num{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--g300);min-width:34px;line-height:1;padding-top:2px}
+.pf-c h4{font-size:14.5px;font-weight:600;color:var(--g900);margin-bottom:4px}
+.pf-c p{font-size:13px;color:var(--tmid);line-height:1.6}
+.monitor-widget{background:var(--g900);border-radius:20px;padding:28px}
+.mw-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.mw-ttl{font-size:11px;font-weight:600;letter-spacing:2px;color:var(--g400);text-transform:uppercase}
+.mw-live{display:flex;align-items:center;gap:6px;font-size:11px;color:rgba(255,255,255,.4)}
+.live-dot{width:6px;height:6px;border-radius:50%;background:#4ADE80;animation:pulse 1.5s infinite}
+.mw-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:18px}
+.mw-s{background:rgba(255,255,255,.04);border:1px solid rgba(108,202,144,.12);border-radius:10px;padding:14px 10px;text-align:center}
+.mw-sv{font-family:'Bebas Neue',sans-serif;font-size:26px;color:#fff;line-height:1}
+.mw-sv.gr{color:var(--g400)}.mw-sv.go{color:var(--gold)}
+.mw-sl{font-size:9.5px;color:rgba(255,255,255,.3);letter-spacing:.5px;margin-top:4px}
+.mw-bars{display:flex;gap:4px;align-items:flex-end;height:58px}
+.mw-bw{display:flex;flex-direction:column;align-items:center;flex:1}
+.mw-bar{width:100%;border-radius:3px 3px 0 0;background:rgba(108,202,144,.18);height:0;transition:height .7s ease}
+.mw-bar.act{background:var(--g600)}
+.mw-bl{font-size:8.5px;color:rgba(255,255,255,.25);margin-top:5px}
+.mw-foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:14px;border-top:1px solid rgba(108,202,144,.1)}
+.mw-ft{font-size:10.5px;color:rgba(255,255,255,.3)}
+.mw-badge{background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.25);color:#4ADE80;font-size:10px;font-weight:700;letter-spacing:1px;padding:4px 9px;border-radius:20px;text-transform:uppercase}
+
+/* ── WHY ── */
+#why{padding:0}
+.why-content{padding:60px clamp(20px,5vw,80px) var(--sp);background:var(--g50)}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:52px}
+.why-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:28px 22px;transition:transform .2s,box-shadow .2s}
+.why-card:hover{transform:translateY(-4px);box-shadow:0 14px 40px rgba(26,107,60,.1)}
+.why-illus{width:100%;height:74px;margin-bottom:14px;display:flex;align-items:center;justify-content:center}
+.why-card h3{font-size:15.5px;font-weight:600;color:var(--g900);margin-bottom:7px}
+.why-card p{font-size:13px;color:var(--tmid);line-height:1.65}
+
+/* ── TEAM ── */
+#team{padding:0}
+.team-content{padding:60px clamp(20px,5vw,80px) var(--sp);background:#fff}
+.team-sec-lbl{font-size:10.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--g600);margin:40px 0 14px;display:block}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:18px}
+.team-card{border:1px solid var(--border);border-radius:15px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.team-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(26,107,60,.09)}
+.team-photo{width:100%;aspect-ratio:1;max-height:195px;background:#DDE8DF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;position:relative;overflow:hidden;cursor:pointer}
+.team-photo input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;z-index:3}
+.team-photo svg{opacity:.28;pointer-events:none}
+.team-photo-lbl{font-size:10.5px;color:var(--tmid);letter-spacing:.4px;text-align:center;padding:0 10px;pointer-events:none}
+.team-photo img.uploaded{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;display:none}
+.team-photo img.uploaded[src]:not([src=""]){display:block}
+.team-photo-overlay{position:absolute;inset:0;background:rgba(26,107,60,.62);opacity:0;display:flex;align-items:center;justify-content:center;transition:opacity .2s;pointer-events:none;z-index:1}
+.team-card:hover .team-photo-overlay{opacity:1}
+.team-photo-overlay span{color:#fff;font-size:12.5px;font-weight:600;letter-spacing:.5px}
+.team-info{padding:16px}
+.team-info h3{font-size:13.5px;font-weight:600;color:var(--g900);margin-bottom:3px;line-height:1.35}
+.team-role{font-size:10.5px;color:var(--g600);font-weight:600;letter-spacing:.4px;text-transform:uppercase;margin-bottom:9px;margin-top:3px}
+.team-dept{display:inline-block;background:var(--g100);color:var(--g700);font-size:9.5px;font-weight:600;letter-spacing:.4px;padding:3px 9px;border-radius:20px}
+
+/* ── TAGLINE BREAK ── */
+.tagline-break{position:relative;padding:80px clamp(20px,5vw,80px);text-align:center;overflow:hidden}
+.tl-img{position:absolute;inset:0;z-index:0}
+.tl-img img{width:100%;height:100%;object-fit:cover;display:block}
+.tl-overlay{position:absolute;inset:0;background:rgba(26,107,60,.78);z-index:1}
+.tl-content{position:relative;z-index:2}
+.tagline-break blockquote{font-family:'DM Serif Display',serif;font-size:clamp(22px,3.8vw,42px);color:#fff;font-style:italic;max-width:780px;margin:0 auto 14px;line-height:1.32}
+.tagline-break cite{font-size:12.5px;color:rgba(255,255,255,.42);letter-spacing:1px;font-style:normal}
+
+/* ── CONTACT ── */
+#contact{padding:0}
+.contact-header{position:relative;padding:80px clamp(20px,5vw,80px) 60px;overflow:hidden}
+.ch-img{position:absolute;inset:0;z-index:0}
+.ch-img img{width:100%;height:100%;object-fit:cover;display:block}
+.ch-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(13,43,26,.94),rgba(13,43,26,.75));z-index:1}
+.ch-content{position:relative;z-index:2}
+.ch-content .sec-label{color:var(--g400)}
+.ch-content .sec-label::before{background:var(--g400)}
+.ch-content h2.sec-title{color:#fff}
+.contact-body{background:var(--g900);padding:0 clamp(20px,5vw,80px) var(--sp)}
+.contact-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:72px;padding-top:52px;align-items:start}
+@media(max-width:860px){.contact-layout{grid-template-columns:1fr;gap:36px}}
+.ci-item{display:flex;gap:14px;align-items:flex-start;padding:18px 0;border-bottom:1px solid rgba(108,202,144,.1)}
+.ci-item:first-child{padding-top:0}
+.ci-icon{width:38px;height:38px;border-radius:8px;background:rgba(108,202,144,.08);border:1px solid rgba(108,202,144,.15);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.ci-lbl{font-size:10.5px;color:rgba(255,255,255,.35);letter-spacing:1px;text-transform:uppercase;margin-bottom:3px}
+.ci-val{font-size:14.5px;color:#fff}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:11.5px;font-weight:600;letter-spacing:.5px;color:rgba(255,255,255,.48);text-transform:uppercase;margin-bottom:7px}
+.form-group input,.form-group textarea,.form-group select{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(108,202,144,.2);border-radius:8px;padding:11px 15px;color:#fff;font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:border-color .2s;-webkit-appearance:none}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--g500);background:rgba(108,202,144,.06)}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(255,255,255,.22)}
+.form-group textarea{resize:vertical;min-height:115px}
+.form-group select option{background:var(--g900);color:#fff}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:500px){.form-row{grid-template-columns:1fr}}
+.btn-submit{width:100%;background:var(--g600);color:#fff;border:none;border-radius:8px;padding:13px;font-size:15px;font-weight:600;cursor:pointer;transition:background .2s;font-family:'DM Sans',sans-serif;margin-top:6px}
+.btn-submit:hover{background:var(--g500)}
+
+/* ── FOOTER ── */
+footer{background:var(--g900);border-top:1px solid rgba(108,202,144,.1);padding:36px clamp(20px,5vw,80px) 26px}
+.footer-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.07)}
+.footer-logo{display:flex;align-items:center;gap:10px}
+.footer-logo-img{width:32px;height:32px;flex-shrink:0;border-radius:6px;background:rgba(108,202,144,.1);border:1px dashed rgba(108,202,144,.3);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.footer-logo-img img{width:100%;height:100%;object-fit:contain;display:none}
+.footer-logo-text{font-family:'Bebas Neue',sans-serif;font-size:20px;color:#fff;letter-spacing:2px}
+.footer-links{display:flex;align-items:center;gap:28px}
+.footer-links a{font-size:12.5px;color:rgba(255,255,255,.45);text-decoration:none;letter-spacing:.3px;transition:color .2s}
+.footer-links a:hover{color:var(--g400)}
+.footer-bottom{padding-top:18px;display:flex;justify-content:center}
+.footer-copy{font-size:12px;color:rgba(255,255,255,.3);text-align:center;letter-spacing:.2px}
+@media(max-width:600px){
+  .footer-top{flex-direction:column;text-align:center}
+  .footer-links{gap:20px;flex-wrap:wrap;justify-content:center}
+}
+
+/* ── SCROLL REVEAL ── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <!-- LOGO SLOT: click to upload your logo image -->
+    <div class="logo-img-wrap" id="logoWrap" title="Click to upload your logo">
+      <img id="logoImgNav" src="" alt="YUHIK Logo">
+      <span class="logo-placeholder" id="logoPlaceholder">YOUR<br>LOGO</span>
+    </div>
+    <input type="file" accept="image/*" id="logoInput" style="display:none" onchange="uploadLogo(event)">
+    <div>
+      <div class="logo-text">YUHIK</div>
+      <div class="logo-tagline">Limited</div>
+    </div>
+    <span class="pulse"></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#track">Track Record</a></li>
+    <li><a href="#paygops">Technology</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+  <button class="hamburger" id="hbg" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob" id="mob">
+  <a href="#about" onclick="cm()">About</a>
+  <a href="#services" onclick="cm()">Services</a>
+  <a href="#track" onclick="cm()">Track Record</a>
+  <a href="#paygops" onclick="cm()">Technology</a>
+  <a href="#team" onclick="cm()">Team</a>
+  <a href="#contact" onclick="cm()">Contact Us</a>
+</div>
+
+<!-- ── HERO — full visible background photo ── -->
+<section id="hero">
+  <div class="hero-photo">
+    <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=1800&q=85" alt="Solar panels at sunset" loading="eager">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-content">
+    <div class="eyebrow"><span class="edot"></span>Nigeria's Green Energy Leader</div>
+    <h1 class="hero-title">Power that<br><em>never sleeps,</em><br>built to last.</h1>
+    <p class="hero-sub">End-to-end renewable energy and electrical infrastructure solutions for residential, commercial, and industrial Nigeria.</p>
+    <div class="hero-actions">
+      <a href="#services" class="btn-p">Explore Services →</a>
+      <a href="#contact" class="btn-g">Get a Quote</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div><div class="stat-num">300<span>+</span></div><div class="stat-lbl">Systems Deployed</div></div>
+    <div><div class="stat-num">24<span>/7</span></div><div class="stat-lbl">Remote Monitoring</div></div>
+    <div><div class="stat-num">100<span>%</span></div><div class="stat-lbl">Nigerian Team</div></div>
+    <div><div class="stat-num">5<span>+</span></div><div class="stat-lbl">Core Specialisations</div></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap"><div class="marquee-track">
+  <span class="marquee-item">Solar PV Design & Installation</span><span class="marquee-item">Battery Energy Storage</span><span class="marquee-item">Remote Monitoring</span><span class="marquee-item">EPC Services</span><span class="marquee-item">PayGops Functionality</span><span class="marquee-item">Energy Consultancy</span><span class="marquee-item">Lease-to-Own</span><span class="marquee-item">Hybrid Power Systems</span><span class="marquee-item">Solar PV Design & Installation</span><span class="marquee-item">Battery Energy Storage</span><span class="marquee-item">Remote Monitoring</span><span class="marquee-item">EPC Services</span><span class="marquee-item">PayGops Functionality</span><span class="marquee-item">Energy Consultancy</span><span class="marquee-item">Lease-to-Own</span><span class="marquee-item">Hybrid Power Systems</span>
+</div></div>
+
+<!-- ── ABOUT — photo banner header ── -->
+<section id="about">
+  <!-- Section header with background photo -->
+  <div class="sec-header-photo shp-white">
+    <div class="shp-img"><img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=1400&q=75" alt="Wind and solar energy landscape" loading="lazy"></div>
+    <div class="shp-overlay"></div>
+    <div class="shp-content">
+      <div class="sec-label">Who We Are</div>
+      <h2 class="sec-title">Built for Nigeria.<br>Engineered for reliability.</h2>
+      <p class="sec-body">YUHIK LIMITED specialises in end-to-end renewable energy and electrical infrastructure — delivering power systems that communities and businesses can depend on.</p>
+    </div>
+  </div>
+  <!-- About body grid -->
+  <div class="about-grid">
+    <div class="about-photo reveal">
+      <img src="https://images.unsplash.com/photo-1521618755572-156ae0cdd74d?w=800&q=80" alt="Solar field Nigeria" loading="lazy">
+      <div class="about-badge">
+        <div class="about-badge-num">300<span style="color:var(--gold)">+</span></div>
+        <div class="about-badge-lbl">Systems Deployed</div>
+      </div>
+    </div>
+    <div class="reveal">
+      <p style="font-size:16.5px;color:var(--tm);line-height:1.78;font-weight:300;margin-bottom:28px">From concept to commissioning, YUHIK delivers turnkey power solutions — with smart monitoring technology and a lease-to-own model that makes clean energy accessible to every Nigerian.</p>
+      <div class="mv-grid">
+        <div class="mv-card"><h4>Mission</h4><p>Reliable, cost-effective, and sustainable energy solutions — combining best-practice engineering with local capacity building.</p></div>
+        <div class="mv-card"><h4>Vision</h4><p>To be the leading provider of integrated renewable energy in Nigeria — driving energy access and economic growth.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES — photo banner header ── -->
+<section id="services">
+  <div class="sec-header-photo shp-dark">
+    <div class="shp-img"><img src="https://images.unsplash.com/photo-1613665813446-82a78c468a1d?w=1400&q=75" alt="Solar panel array" loading="lazy"></div>
+    <div class="shp-overlay"></div>
+    <div class="shp-content">
+      <div class="sec-label">What We Do</div>
+      <h2 class="sec-title">Core Services &amp;<br>Technology</h2>
+      <p class="sec-body">Every service is designed to deliver end-to-end value — from first consultation through to long-term operational excellence.</p>
+    </div>
+  </div>
+  <div class="svc-content">
+    <div class="svc-grid reveal">
+      <!-- Solar -->
+      <div class="svc-card">
+        <div class="svc-illus">
+          <svg width="110" height="100" viewBox="0 0 110 100" fill="none">
+            <circle cx="55" cy="44" r="13" fill="#2A8A50" opacity=".9"/>
+            <circle cx="55" cy="44" r="20" stroke="#3CAF68" stroke-width="1.2" stroke-dasharray="4 3" opacity=".4"/>
+            <line x1="55" y1="12" x2="55" y2="20" stroke="#6FCA90" stroke-width="2" stroke-linecap="round"/>
+            <line x1="55" y1="68" x2="55" y2="76" stroke="#6FCA90" stroke-width="2" stroke-linecap="round"/>
+            <line x1="23" y1="44" x2="31" y2="44" stroke="#6FCA90" stroke-width="2" stroke-linecap="round"/>
+            <line x1="79" y1="44" x2="87" y2="44" stroke="#6FCA90" stroke-width="2" stroke-linecap="round"/>
+            <line x1="32" y1="21.5" x2="37.5" y2="27" stroke="#6FCA90" stroke-width="2" stroke-linecap="round"/>
+            <line x1="72.5" y1="61" x2="78" y2="66.5" stroke="#6FCA90" stroke-width="2" stroke-linecap="round"/>
+            <line x1="78" y1="21.5" x2="72.5" y2="27" stroke="#6FCA90" stroke-width="2" stroke-linecap="round"/>
+            <line x1="37.5" y1="61" x2="32" y2="66.5" stroke="#6FCA90" stroke-width="2" stroke-linecap="round"/>
+            <rect x="30" y="26" width="50" height="36" rx="4" fill="rgba(21,61,36,0.9)" stroke="#3CAF68" stroke-width="1"/>
+            <line x1="30" y1="35" x2="80" y2="35" stroke="#6FCA90" stroke-width=".7" opacity=".5"/>
+            <line x1="30" y1="44" x2="80" y2="44" stroke="#6FCA90" stroke-width=".7" opacity=".5"/>
+            <line x1="30" y1="53" x2="80" y2="53" stroke="#6FCA90" stroke-width=".7" opacity=".5"/>
+            <line x1="47" y1="26" x2="47" y2="62" stroke="#6FCA90" stroke-width=".7" opacity=".5"/>
+            <line x1="63" y1="26" x2="63" y2="62" stroke="#6FCA90" stroke-width=".7" opacity=".5"/>
+            <rect x="51" y="62" width="8" height="8" rx="1" fill="#2A8A50" opacity=".6"/>
+            <line x1="28" y1="84" x2="82" y2="84" stroke="#3CAF68" stroke-width="1.5" stroke-linecap="round" opacity=".4"/>
+          </svg>
+        </div>
+        <h3>Solar PV Design &amp; Installation</h3>
+        <p>Off-grid, grid-tied, and hybrid solar systems engineered and installed to the highest standard for every application.</p>
+      </div>
+      <!-- BESS -->
+      <div class="svc-card">
+        <div class="svc-illus">
+          <svg width="110" height="100" viewBox="0 0 110 100" fill="none">
+            <rect x="14" y="24" width="72" height="52" rx="7" fill="#153D24" stroke="#2A8A50" stroke-width="1.5"/>
+            <rect x="86" y="38" width="10" height="24" rx="4" fill="#2A8A50" opacity=".7"/>
+            <rect x="22" y="33" width="14" height="34" rx="3" fill="#3CAF68" opacity=".9"/>
+            <rect x="40" y="33" width="14" height="34" rx="3" fill="#3CAF68" opacity=".65"/>
+            <rect x="58" y="33" width="14" height="34" rx="3" fill="#3CAF68" opacity=".3"/>
+            <text x="38" y="78" font-size="8" fill="rgba(255,255,255,0.35)" font-family="'DM Sans',sans-serif" font-weight="600">75%</text>
+            <path d="M54 14 L47 28 L54 28 L50 44 L63 26 L56 26 Z" fill="#C8A028" opacity=".9"/>
+          </svg>
+        </div>
+        <h3>Battery Energy Storage (BESS)</h3>
+        <p>Advanced lithium and deep-cycle battery integration for reliable, round-the-clock energy storage and management.</p>
+      </div>
+      <!-- EPC -->
+      <div class="svc-card">
+        <div class="svc-illus">
+          <svg width="120" height="100" viewBox="0 0 120 100" fill="none">
+            <rect x="8" y="12" width="104" height="72" rx="5" fill="#0D2B1A" stroke="#2A8A50" stroke-width="1" opacity=".8"/>
+            <line x1="8" y1="28" x2="112" y2="28" stroke="#1A6B3C" stroke-width=".6" opacity=".4"/>
+            <line x1="8" y1="44" x2="112" y2="44" stroke="#1A6B3C" stroke-width=".6" opacity=".4"/>
+            <line x1="8" y1="60" x2="112" y2="60" stroke="#1A6B3C" stroke-width=".6" opacity=".4"/>
+            <line x1="36" y1="12" x2="36" y2="84" stroke="#1A6B3C" stroke-width=".6" opacity=".4"/>
+            <line x1="64" y1="12" x2="64" y2="84" stroke="#1A6B3C" stroke-width=".6" opacity=".4"/>
+            <line x1="92" y1="12" x2="92" y2="84" stroke="#1A6B3C" stroke-width=".6" opacity=".4"/>
+            <rect x="20" y="42" width="36" height="34" rx="2" fill="none" stroke="#6FCA90" stroke-width="1.5"/>
+            <polygon points="20,42 38,22 56,42" fill="none" stroke="#6FCA90" stroke-width="1.5"/>
+            <rect x="30" y="56" width="16" height="20" rx="2" fill="#2A8A50" opacity=".5"/>
+            <rect x="30" y="28" width="16" height="10" rx="1" fill="#3CAF68" opacity=".55"/>
+            <line x1="38" y1="28" x2="38" y2="38" stroke="#A8E2BC" stroke-width=".8" opacity=".5"/>
+            <line x1="30" y1="33" x2="46" y2="33" stroke="#A8E2BC" stroke-width=".8" opacity=".5"/>
+            <line x1="66" y1="46" x2="108" y2="46" stroke="#C8A028" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="66" y1="42" x2="66" y2="50" stroke="#C8A028" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="108" y1="42" x2="108" y2="50" stroke="#C8A028" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Engineering, Procurement &amp; Construction</h3>
+        <p>Full turnkey EPC project delivery — from concept through procurement, site execution, and commissioning.</p>
+      </div>
+      <!-- Consultancy -->
+      <div class="svc-card">
+        <div class="svc-illus">
+          <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+            <rect x="16" y="18" width="68" height="64" rx="5" fill="#153D24" stroke="#2A8A50" stroke-width="1.5"/>
+            <rect x="34" y="12" width="32" height="14" rx="5" fill="#0D2B1A" stroke="#2A8A50" stroke-width="1.5"/>
+            <line x1="26" y1="40" x2="74" y2="40" stroke="#6FCA90" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
+            <line x1="26" y1="52" x2="68" y2="52" stroke="#6FCA90" stroke-width="1.5" stroke-linecap="round" opacity=".45"/>
+            <line x1="26" y1="64" x2="58" y2="64" stroke="#6FCA90" stroke-width="1.5" stroke-linecap="round" opacity=".25"/>
+            <circle cx="72" cy="68" r="12" fill="#2A8A50"/>
+            <path d="M65 68 L70 73 L79 63" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Consultancy Services</h3>
+        <p>Technical advisory, energy audits, feasibility studies, and project management consulting tailored to your needs.</p>
+      </div>
+      <!-- Monitoring -->
+      <div class="svc-card">
+        <div class="svc-illus">
+          <svg width="120" height="100" viewBox="0 0 120 100" fill="none">
+            <rect x="10" y="14" width="100" height="58" rx="6" fill="#0D2B1A" stroke="#2A8A50" stroke-width="1.5"/>
+            <rect x="20" y="24" width="80" height="38" rx="3" fill="#080f0a"/>
+            <polyline points="22,43 28,43 33,31 38,55 43,37 48,48 53,36 58,46 63,30 68,52 73,39 78,45 83,43 98,43" stroke="#3CAF68" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="26" cy="26" r="2.5" fill="#4ADE80"/><circle cx="34" cy="26" r="2.5" fill="#C8A028"/><circle cx="42" cy="26" r="2.5" fill="#2A8A50"/>
+            <rect x="52" y="72" width="16" height="4" rx="2" fill="#2A8A50" opacity=".5"/>
+            <line x1="32" y1="76" x2="88" y2="76" stroke="#2A8A50" stroke-width="1.5" stroke-linecap="round" opacity=".4"/>
+            <path d="M90 56 Q98 48 90 40" stroke="#6FCA90" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".6"/>
+            <path d="M94 59 Q106 46 94 37" stroke="#6FCA90" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".3"/>
+            <circle cx="90" cy="56" r="2" fill="#6FCA90" opacity=".7"/>
+          </svg>
+        </div>
+        <h3>Remote Monitoring &amp; PayGops</h3>
+        <p>24/7 real-time performance tracking, predictive maintenance, and integrated payment management via IoT platforms.</p>
+      </div>
+      <!-- Lease -->
+      <div class="svc-card">
+        <div class="svc-illus">
+          <svg width="110" height="100" viewBox="0 0 110 100" fill="none">
+            <polygon points="55,14 16,42 94,42" fill="#1A6B3C" opacity=".7"/>
+            <rect x="22" y="42" width="66" height="42" rx="3" fill="#153D24" stroke="#2A8A50" stroke-width="1.5"/>
+            <rect x="42" y="54" width="26" height="30" rx="2" fill="#2A8A50" opacity=".5"/>
+            <rect x="26" y="52" width="12" height="14" rx="2" fill="#3CAF68" opacity=".3"/>
+            <rect x="72" y="52" width="12" height="14" rx="2" fill="#3CAF68" opacity=".3"/>
+            <rect x="42" y="22" width="26" height="16" rx="1" fill="#2A8A50" opacity=".85"/>
+            <line x1="55" y1="22" x2="55" y2="38" stroke="#6FCA90" stroke-width=".9" opacity=".5"/>
+            <line x1="42" y1="30" x2="68" y2="30" stroke="#6FCA90" stroke-width=".9" opacity=".5"/>
+            <path d="M10 62 Q4 54 10 46" stroke="#C8A028" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <path d="M6 48 L10 46 L12 50" stroke="#C8A028" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M100 46 Q106 54 100 62" stroke="#C8A028" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <path d="M104 60 L100 62 L98 58" stroke="#C8A028" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="55" y="94" font-size="8.5" fill="#C8A028" text-anchor="middle" font-family="'DM Sans',sans-serif" font-weight="700" opacity=".8">LEASE TO OWN</text>
+          </svg>
+        </div>
+        <h3>Lease-to-Own Programme</h3>
+        <p>An innovative financial model making clean energy accessible — clients build equity while enjoying reliable power from day one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TRACK RECORD — photo banner header ── -->
+<section id="track">
+  <div class="sec-header-photo shp-mid">
+    <div class="shp-img"><img src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?w=1400&q=75" alt="Solar farm aerial view" loading="lazy"></div>
+    <div class="shp-overlay"></div>
+    <div class="shp-content">
+      <div class="sec-label">Proven Performance</div>
+      <h2 class="sec-title">Track Record of<br>Transformative Impact</h2>
+      <p class="sec-body">Since April 2025, YUHIK has been delivering measurable results for MSMEs and households across Nigeria.</p>
+    </div>
+  </div>
+  <div class="track-content">
+    <div class="track-grid">
+      <div class="track-card featured reveal">
+        <img class="tc-img" src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=1000&q=80" alt="Community solar deployment" loading="lazy" style="height:210px">
+        <div class="tc-body">
+          <div class="tc-stat">300+</div>
+          <h3>Mass-Scale Deployment — Transformative Impact</h3>
+          <p>Over 300 standalone solar power systems deployed for MSMEs and residential clients since April 2025. All units integrate Remote Monitoring and PayGops functionality for proactive support and seamless payment management at scale.</p>
+          <div class="tc-tags"><span class="tag">April 2025 – Present</span><span class="tag">MSMEs</span><span class="tag">Residential</span><span class="tag">Remote Monitoring</span><span class="tag">PayGops</span></div>
+        </div>
+      </div>
+      <div class="track-card reveal">
+        <img class="tc-img" src="https://images.unsplash.com/photo-1548337138-e87d889cc369?w=600&q=80" alt="Solar installation" loading="lazy" style="height:160px">
+        <div class="tc-body">
+          <div class="tc-stat">24/7</div>
+          <h3>Remote Monitoring Coverage</h3>
+          <p>Every unit connected to our IoT platform — tracking system health, optimising battery cycles, and triggering alerts before issues reach the client.</p>
+          <div class="tc-tags"><span class="tag">IoT-Enabled</span><span class="tag">Predictive</span></div>
+        </div>
+      </div>
+      <div class="track-card reveal">
+        <img class="tc-img" src="https://images.unsplash.com/photo-1560179707-f14e90ef3623?w=600&q=80" alt="Energy access community" loading="lazy" style="height:160px">
+        <div class="tc-body">
+          <div class="tc-stat">0₦</div>
+          <h3>Barrier to Entry</h3>
+          <p>Our Lease-to-Own programme eliminates upfront cost barriers — clients access reliable clean energy immediately while building ownership over time.</p>
+          <div class="tc-tags"><span class="tag">Lease-to-Own</span><span class="tag">Financial Inclusion</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PAYGOPS — photo banner header ── -->
+<section id="paygops">
+  <div class="sec-header-photo shp-dark">
+    <div class="shp-img"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1400&q=75" alt="Technology dashboard" loading="lazy"></div>
+    <div class="shp-overlay"></div>
+    <div class="shp-content">
+      <div class="sec-label">Technology Edge</div>
+      <h2 class="sec-title">Remote Monitoring &amp;<br>PayGops Advantage</h2>
+      <p class="sec-body">Complete visibility and control over every deployed unit — 24 hours a day, 7 days a week.</p>
+    </div>
+  </div>
+  <div class="paygops-content">
+    <div class="paygops-layout">
+      <div class="reveal">
+        <p style="font-size:16.5px;color:var(--tm);line-height:1.78;font-weight:300">YUHIK's technology stack goes beyond installation — our integrated monitoring and payment platform gives clients and our team complete visibility and control, around the clock.</p>
+        <div class="pf-list">
+          <div class="pf-item"><div class="pf-num">01</div><div class="pf-c"><h4>Real-Time System Health</h4><p>Continuous tracking of every deployed unit's performance — solar yield, battery state, load consumption, and fault detection.</p></div></div>
+          <div class="pf-item"><div class="pf-num">02</div><div class="pf-c"><h4>Predictive Maintenance</h4><p>AI-assisted alerts identify potential issues before they escalate — our team responds before the client notices a problem.</p></div></div>
+          <div class="pf-item"><div class="pf-num">03</div><div class="pf-c"><h4>PayGops Integration</h4><p>Seamless lease payment monitoring and management. Transparent client tracking; full portfolio oversight for YUHIK at scale.</p></div></div>
+          <div class="pf-item"><div class="pf-num">04</div><div class="pf-c"><h4>Centralised IoT Dashboard</h4><p>Full fleet visibility across all 300+ units in a single platform — enabling efficient, data-driven operations.</p></div></div>
+        </div>
+      </div>
+      <div class="monitor-widget reveal">
+        <div class="mw-hdr"><span class="mw-ttl">YUHIK Monitor</span><span class="mw-live"><span class="live-dot"></span>Live</span></div>
+        <div class="mw-stats">
+          <div class="mw-s"><div class="mw-sv gr">312</div><div class="mw-sl">Units Online</div></div>
+          <div class="mw-s"><div class="mw-sv">98.7</div><div class="mw-sl">Uptime %</div></div>
+          <div class="mw-s"><div class="mw-sv go">4</div><div class="mw-sl">Alerts</div></div>
+        </div>
+        <div style="font-size:9.5px;color:rgba(255,255,255,.25);letter-spacing:1px;text-transform:uppercase;margin-bottom:7px">Weekly Output (kWh)</div>
+        <div class="mw-bars" id="mwbars">
+          <div class="mw-bw"><div class="mw-bar" data-h="34"></div><div class="mw-bl">Mon</div></div>
+          <div class="mw-bw"><div class="mw-bar" data-h="42"></div><div class="mw-bl">Tue</div></div>
+          <div class="mw-bw"><div class="mw-bar" data-h="37"></div><div class="mw-bl">Wed</div></div>
+          <div class="mw-bw"><div class="mw-bar act" data-h="50"></div><div class="mw-bl">Thu</div></div>
+          <div class="mw-bw"><div class="mw-bar" data-h="45"></div><div class="mw-bl">Fri</div></div>
+          <div class="mw-bw"><div class="mw-bar" data-h="29"></div><div class="mw-bl">Sat</div></div>
+          <div class="mw-bw"><div class="mw-bar" data-h="21"></div><div class="mw-bl">Sun</div></div>
+        </div>
+        <div class="mw-foot"><span class="mw-ft">PayGops: 298 / 312 current</span><span class="mw-badge">All Systems Go</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TAGLINE BREAK ── -->
+<div class="tagline-break">
+  <div class="tl-img"><img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=1400&q=75" alt="Solar panels at dusk" loading="lazy"></div>
+  <div class="tl-overlay"></div>
+  <div class="tl-content">
+    <blockquote>"We watch your power so you can watch your business."</blockquote>
+    <cite>— YUHIK LIMITED</cite>
+  </div>
+</div>
+
+<!-- ── WHY CHOOSE — photo banner header ── -->
+<section id="why">
+  <div class="sec-header-photo shp-white">
+    <div class="shp-img"><img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1400&q=75" alt="Nigerian business success" loading="lazy"></div>
+    <div class="shp-overlay"></div>
+    <div class="shp-content">
+      <div class="sec-label">Why YUHIK</div>
+      <h2 class="sec-title">Built different.<br>Built to deliver.</h2>
+      <p class="sec-body">Every advantage is rooted in real engineering, local expertise, and technology that works for you from day one.</p>
+    </div>
+  </div>
+  <div class="why-content">
+    <div class="why-grid">
+      <div class="why-card reveal"><div class="why-illus"><svg width="70" height="62" viewBox="0 0 70 62" fill="none"><circle cx="35" cy="31" r="23" stroke="#E8F5EE" stroke-width="8"/><circle cx="35" cy="31" r="23" stroke="#2A8A50" stroke-width="3" stroke-dasharray="118 28" stroke-linecap="round"/><text x="35" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="#1A6B3C" font-family="'DM Sans',sans-serif">E2E</text></svg></div><h3>End-to-End Expertise</h3><p>Consultancy and design through to installation and long-term maintenance — one partner for everything.</p></div>
+      <div class="why-card reveal"><div class="why-illus"><svg width="70" height="62" viewBox="0 0 70 62" fill="none"><rect x="8" y="20" width="54" height="34" rx="4" fill="#E8F5EE" stroke="#2A8A50" stroke-width="1.5"/><polygon points="35,8 10,22 60,22" fill="#2A8A50" opacity=".7"/><rect x="29" y="30" width="12" height="24" rx="2" fill="#3CAF68" opacity=".5"/><rect x="12" y="30" width="13" height="13" rx="2" fill="#A8E2BC"/><rect x="45" y="30" width="13" height="13" rx="2" fill="#A8E2BC"/></svg></div><h3>Full EPC Capability</h3><p>Turnkey project delivery with complete engineering, procurement, and construction management under one roof.</p></div>
+      <div class="why-card reveal"><div class="why-illus"><svg width="70" height="62" viewBox="0 0 70 62" fill="none"><rect x="5" y="10" width="60" height="36" rx="5" fill="#E8F5EE" stroke="#2A8A50" stroke-width="1.5"/><polyline points="11,30 17,22 25,32 33,19 41,27 57,15" stroke="#2A8A50" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="57" cy="15" r="4" fill="#C8A028"/><circle cx="35" cy="52" r="4" fill="#E8F5EE" stroke="#2A8A50" stroke-width="1.5"/><line x1="20" y1="56" x2="50" y2="56" stroke="#2A8A50" stroke-width="1.5" stroke-linecap="round" opacity=".4"/></svg></div><h3>Remote Monitoring &amp; PayGops</h3><p>Integrated technology tracking performance, optimising assets, and managing payment workflows 24/7.</p></div>
+      <div class="why-card reveal"><div class="why-illus"><svg width="70" height="62" viewBox="0 0 70 62" fill="none"><circle cx="35" cy="27" r="19" fill="#E8F5EE" stroke="#2A8A50" stroke-width="1.5"/><path d="M35 16 L38.5 25 L49 25 L41 31 L44 41 L35 35 L26 41 L29 31 L21 25 L31.5 25 Z" fill="#2A8A50" opacity=".75"/><text x="35" y="54" text-anchor="middle" font-size="8.5" fill="#1A6B3C" font-family="'DM Sans',sans-serif" font-weight="700">LEASE-TO-OWN</text></svg></div><h3>Lease-to-Own Access</h3><p>Making clean energy achievable for businesses and households across Nigeria without prohibitive upfront cost.</p></div>
+      <div class="why-card reveal"><div class="why-illus"><svg width="70" height="62" viewBox="0 0 70 62" fill="none"><ellipse cx="35" cy="30" rx="21" ry="23" fill="#E8F5EE" stroke="#2A8A50" stroke-width="1.5"/><circle cx="35" cy="30" r="6" fill="#2A8A50" opacity=".8"/><line x1="35" y1="7" x2="35" y2="53" stroke="#A8E2BC" stroke-width=".8" opacity=".5"/><line x1="14" y1="30" x2="56" y2="30" stroke="#A8E2BC" stroke-width=".8" opacity=".5"/><text x="35" y="58" text-anchor="middle" font-size="7.5" fill="#1A6B3C" font-family="'DM Sans',sans-serif" font-weight="700">NIGERIA</text></svg></div><h3>Local Capacity</h3><p>A fully Nigerian-rooted team with deep technical expertise, community presence, and local empowerment commitment.</p></div>
+      <div class="why-card reveal"><div class="why-illus"><svg width="70" height="62" viewBox="0 0 70 62" fill="none"><rect x="6" y="40" width="9" height="18" rx="2" fill="#A8E2BC"/><rect x="19" y="32" width="9" height="26" rx="2" fill="#6FCA90"/><rect x="32" y="22" width="9" height="36" rx="2" fill="#3CAF68"/><rect x="45" y="14" width="9" height="44" rx="2" fill="#2A8A50"/><rect x="58" y="8" width="6" height="50" rx="2" fill="#1A6B3C"/><line x1="4" y1="58" x2="66" y2="58" stroke="#2A8A50" stroke-width="1.5" stroke-linecap="round" opacity=".5"/><path d="M10 38 L23 30 L36 20 L49 12 L64 6" stroke="#C8A028" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-dasharray="3 2"/></svg></div><h3>Proven at Scale</h3><p>Over 300 systems deployed and monitored in real time — a track record of transformative impact, not just promises.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TEAM — photo banner header ── -->
+<section id="team">
+  <div class="sec-header-photo shp-dark">
+    <div class="shp-img"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1400&q=75" alt="Professional team collaboration" loading="lazy"></div>
+    <div class="shp-overlay"></div>
+    <div class="shp-content">
+      <div class="sec-label">Our People</div>
+      <h2 class="sec-title">Leadership &amp;<br>Technical Team</h2>
+      <p class="sec-body">Every project is backed by a dedicated team of engineers, managers, and specialists committed to excellence.</p>
+    </div>
+  </div>
+  <div class="team-content">
+    <span class="team-sec-lbl">Management</span>
+    <div class="team-grid">
+      <div class="team-card reveal"><div class="team-photo"><svg width="52" height="52" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="20" r="11" stroke="#9DB8A2" stroke-width="1.5"/><path d="M6 48c0-11.05 8.95-20 20-20s20 8.95 20 20" stroke="#9DB8A2" stroke-width="1.5" stroke-linecap="round"/></svg><span class="team-photo-lbl">Upload Photo</span><img class="uploaded" id="tp0" src="pictures/one.png" alt="one"><div class="team-photo-overlay"><span>+ Add Photo</span></div><input type="file" accept="image/*" onchange="setTeamPhoto(event,'tp0')"></div><div class="team-info"><h3>Mustapha Moshood Adekola</h3><div class="team-role">Chief Executive Officer</div><span class="team-dept">Management</span></div></div>
+      <div class="team-card reveal"><div class="team-photo"><svg width="52" height="52" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="20" r="11" stroke="#9DB8A2" stroke-width="1.5"/><path d="M6 48c0-11.05 8.95-20 20-20s20 8.95 20 20" stroke="#9DB8A2" stroke-width="1.5" stroke-linecap="round"/></svg><span class="team-photo-lbl">Upload Photo</span><img class="uploaded" id="tp1" src="pictures/six.jpeg" alt="six"><div class="team-photo-overlay"><span>+ Add Photo</span></div><input type="file" accept="image/*" onchange="setTeamPhoto(event,'tp1')"></div><div class="team-info"><h3>Alabi Babatunde Joseph</h3><div class="team-role">Project Manager</div><span class="team-dept">Management</span></div></div>
+      <div class="team-card reveal"><div class="team-photo"><svg width="52" height="52" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="20" r="11" stroke="#9DB8A2" stroke-width="1.5"/><path d="M6 48c0-11.05 8.95-20 20-20s20 8.95 20 20" stroke="#9DB8A2" stroke-width="1.5" stroke-linecap="round"/></svg><span class="team-photo-lbl">Upload Photo</span><img class="uploaded" id="tp2" src="pictures/four.png" alt="four"><div class="team-photo-overlay"><span>+ Add Photo</span></div><input type="file" accept="image/*" onchange="setTeamPhoto(event,'tp2')"></div><div class="team-info"><h3>Mrs. Fagbemi Ayobami</h3><div class="team-role">Sales &amp; Marketing</div><span class="team-dept">Management</span></div></div>
+      <div class="team-card reveal"><div class="team-photo"><svg width="52" height="52" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="20" r="11" stroke="#9DB8A2" stroke-width="1.5"/><path d="M6 48c0-11.05 8.95-20 20-20s20 8.95 20 20" stroke="#9DB8A2" stroke-width="1.5" stroke-linecap="round"/></svg><span class="team-photo-lbl">Upload Photo</span><img class="uploaded" id="tp3" src="pictures/three.png" alt="three"><div class="team-photo-overlay"><span>+ Add Photo</span></div><input type="file" accept="image/*" onchange="setTeamPhoto(event,'tp3')"></div><div class="team-info"><h3>Miss Shefia Abdulahmeed</h3><div class="team-role">Customer Success</div><span class="team-dept">Management</span></div></div>
+    </div>
+    <span class="team-sec-lbl">Engineering &amp; Execution</span>
+    <div class="team-grid">
+      <div class="team-card reveal"><div class="team-photo"><svg width="52" height="52" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="20" r="11" stroke="#9DB8A2" stroke-width="1.5"/><path d="M6 48c0-11.05 8.95-20 20-20s20 8.95 20 20" stroke="#9DB8A2" stroke-width="1.5" stroke-linecap="round"/></svg><span class="team-photo-lbl">Upload Photo</span><img class="uploaded" id="tp4" src="pictures/five.png" alt="five"><div class="team-photo-overlay"><span>+ Add Photo</span></div><input type="file" accept="image/*" onchange="setTeamPhoto(event,'tp4')"></div><div class="team-info"><h3>Engr. George Adeolu</h3><div class="team-role">Design Engineer</div><span class="team-dept">Engineering</span></div></div>
+      <div class="team-card reveal"><div class="team-photo"><svg width="52" height="52" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="20" r="11" stroke="#9DB8A2" stroke-width="1.5"/><path d="M6 48c0-11.05 8.95-20 20-20s20 8.95 20 20" stroke="#9DB8A2" stroke-width="1.5" stroke-linecap="round"/></svg><span class="team-photo-lbl">Upload Photo</span><img class="uploaded" id="tp5" src="pictures/two.jpeg" alt="two"><div class="team-photo-overlay"><span>+ Add Photo</span></div><input type="file" accept="image/*" onchange="setTeamPhoto(event,'tp5')"></div><div class="team-info"><h3>Arc. Mustapha Damilola</h3><div class="team-role">Civil Works</div><span class="team-dept">Engineering</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT — photo banner header ── -->
+<section id="contact">
+  <div class="contact-header">
+    <div class="ch-img"><img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=1400&q=75" alt="Solar energy Nigeria" loading="lazy"></div>
+    <div class="ch-overlay"></div>
+    <div class="ch-content">
+      <div class="sec-label">Get In Touch</div>
+      <h2 class="sec-title">Let's build your<br>energy future.</h2>
+    </div>
+  </div>
+  <div class="contact-body">
+    <div class="contact-layout">
+      <div class="reveal">
+        <div class="ci-item"><div class="ci-icon">📍</div><div><div class="ci-lbl">Address</div><div class="ci-val">House 1 Jubilation Estate, Katampe One, Mpape, Abuja.</div></div></div>
+        <div class="ci-item"><div class="ci-icon">📞</div><div><div class="ci-lbl">Phone</div><div class="ci-val">+234 805 958 4088</div></div></div>
+        <div class="ci-item"><div class="ci-icon">✉️</div><div><div class="ci-lbl">Email</div><div class="ci-val">info@yuhiklimited.com</div></div></div>
+        <div class="ci-item"><div class="ci-icon">🌐</div><div><div class="ci-lbl">Website</div><div class="ci-val">yuhiklimited.com</div></div></div>
+        <div style="margin-top:32px;padding:22px;background:rgba(108,202,144,.06);border:1px solid rgba(108,202,144,.15);border-radius:14px">
+          <p style="font-size:14.5px;color:rgba(255,255,255,.58);line-height:1.72">Whether you need a single residential system or a commercial-scale EPC project — our team is ready to scope, design, and deliver.</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" placeholder="John"></div>
+          <div class="form-group"><label>Last Name</label><input type="text" placeholder="Doe"></div>
+        </div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="info@yuhiklimited.com"></div>
+        <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+234 805 958 4088"></div>
+        <div class="form-group"><label>Service Interest</label>
+          <select><option value="">Select a service...</option><option>Solar PV Installation</option><option>Battery Energy Storage</option><option>EPC Project</option><option>Energy Consultancy</option><option>Lease-to-Own Programme</option><option>Remote Monitoring / PayGops</option></select>
+        </div>
+        <div class="form-group"><label>Message</label><textarea placeholder="Tell us about your energy needs..."></textarea></div>
+        <button class="btn-submit" onclick="hs(this)">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-logo">
+      <div class="footer-logo-img" id="footerLogoWrap" title="Click to upload logo" onclick="document.getElementById('logoInput').click()" style="cursor:pointer">
+        <img id="footerLogoImg" src="" alt="">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" id="footerLogoIcon"><rect x="2" y="2" width="12" height="12" rx="2" stroke="rgba(108,202,144,0.5)" stroke-width="1.2"/><line x1="8" y1="5" x2="8" y2="11" stroke="rgba(108,202,144,0.5)" stroke-width="1.2" stroke-linecap="round"/><line x1="5" y1="8" x2="11" y2="8" stroke="rgba(108,202,144,0.5)" stroke-width="1.2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="footer-logo-text">YUHIK LIMITED</div>
+    </div>
+    <div class="footer-links"><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 YUHIK Limited. Reliable. Sustainable. Locally Empowering.</div>
+  </div>
+</footer>
+
+<script>
+// Mobile nav
+document.getElementById('hbg').addEventListener('click',()=>document.getElementById('mob').classList.toggle('open'));
+function cm(){document.getElementById('mob').classList.remove('open')}
+
+// Logo upload (nav + footer share same file input)
+document.getElementById('logoWrap').addEventListener('click',()=>document.getElementById('logoInput').click());
+function uploadLogo(e){
+  const file=e.target.files[0]; if(!file) return;
+  const url=URL.createObjectURL(file);
+  // nav logo
+  const ni=document.getElementById('logoImgNav');
+  ni.src=url; ni.style.display='block';
+  document.getElementById('logoPlaceholder').style.display='none';
+  // footer logo
+  const fi=document.getElementById('footerLogoImg');
+  fi.src=url; fi.style.display='block';
+  document.getElementById('footerLogoIcon').style.display='none';
+}
+
+// Team photo upload
+function setTeamPhoto(e,id){
+  const file=e.target.files[0]; if(!file) return;
+  const img=document.getElementById(id);
+  img.src=URL.createObjectURL(file);
+  img.style.display='block';
+  // hide placeholders in same card
+  const card=img.closest('.team-photo');
+  card.querySelectorAll('svg,.team-photo-lbl').forEach(el=>el.style.opacity='0');
+}
+
+// Scroll reveal
+const ro=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.1,rootMargin:'0px 0px -36px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+// Monitor chart bars animate on scroll
+let barsDone=false;
+const bars=document.querySelectorAll('#mwbars .mw-bar');
+const bo=new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting&&!barsDone){
+    barsDone=true;
+    bars.forEach((b,i)=>setTimeout(()=>{b.style.height=b.dataset.h+'px'},i*90));
+  }
+},{threshold:.4});
+if(bars.length) bo.observe(document.getElementById('mwbars'));
+
+// Form submit
+function hs(btn){btn.textContent='✓ Message Sent!';btn.style.background='var(--g800)';setTimeout(()=>{btn.textContent='Send Message →';btn.style.background=''},3000)}
+</script>
+</body>
+</html>
