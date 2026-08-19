@@ -33,7 +33,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 .pulse{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:pulse 2.5s infinite;flex-shrink:0}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.7)}}
 
-.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links{display:flex;gap:20px;list-style:none}
 .nav-links a{color:rgba(255,255,255,.72);text-decoration:none;font-size:14px;font-weight:500;letter-spacing:.4px;transition:color .2s}
 .nav-links a:hover{color:var(--g400)}
 .nav-cta{background:var(--g600)!important;color:#fff!important;padding:9px 22px;border-radius:7px;transition:background .2s!important}
@@ -110,6 +110,19 @@ h2.sec-title{font-family:'DM Serif Display',serif;font-size:clamp(30px,4.5vw,52p
 #about{background:#fff;padding-top:0}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;padding:60px clamp(20px,5vw,80px) var(--sp)}
 @media(max-width:860px){.about-grid{grid-template-columns:1fr;gap:36px;padding:40px clamp(20px,5vw,80px) 60px}}
+
+/* GALLERY PREVIEW */
+#gallery-preview{padding:56px clamp(20px,5vw,80px);background:var(--g50)}
+.gp-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;margin-bottom:32px}
+.gp-head .sec-title{margin-bottom:0}
+.gp-head .btn-p{border-color:var(--g600);flex-shrink:0}
+.gp-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:700px){.gp-strip{grid-template-columns:repeat(2,1fr)}}
+.gp-thumb{aspect-ratio:4/3;background:#DDE8DF;border-radius:12px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.gp-thumb svg{opacity:.28}
+.gp-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.gp-thumb img[src]:not([src=""]){display:block}
+.gp-thumb:has(img[src]:not([src=""])) svg{display:none}
 .about-photo{border-radius:20px;overflow:hidden;position:relative;aspect-ratio:4/3}
 .about-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
 .about-photo:hover img{transform:scale(1.04)}
@@ -197,17 +210,45 @@ h2.sec-title{font-family:'DM Serif Display',serif;font-size:clamp(30px,4.5vw,52p
 .team-content{padding:60px clamp(20px,5vw,80px) var(--sp);background:#fff}
 .team-sec-lbl{font-size:10.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--g600);margin:40px 0 14px;display:block}
 .team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:18px}
+
+/* GALLERY (full section) */
+.gallery-content{padding:60px clamp(20px,5vw,80px) var(--sp);background:var(--off)}
+.gallery-content .team-sec-lbl:first-child{margin-top:0}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin-bottom:8px}
+.gallery-item{aspect-ratio:4/3;background:#DDE8DF;border-radius:14px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.gallery-item svg{opacity:.28}
+.gallery-lbl{font-size:10.5px;color:var(--tmid);letter-spacing:.4px;text-align:center;padding:0 10px}
+.gallery-item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.gallery-item img[src]:not([src=""]){display:block}
+.gallery-item:has(img[src]:not([src=""])) svg,
+.gallery-item:has(img[src]:not([src=""])) .gallery-lbl{display:none}
+
+/* SHOP / PRODUCTS */
+.shop-content{padding:60px clamp(20px,5vw,80px) var(--sp);background:var(--g50)}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.product-card{background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.product-card:hover{transform:translateY(-5px);box-shadow:0 18px 50px rgba(26,107,60,.1)}
+.product-photo{aspect-ratio:16/10;background:#DDE8DF;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.product-photo svg{opacity:.28}
+.product-lbl{font-size:10.5px;color:var(--tmid);letter-spacing:.4px;text-align:center;padding:0 10px}
+.product-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.product-photo img[src]:not([src=""]){display:block}
+.product-photo:has(img[src]:not([src=""])) svg,
+.product-photo:has(img[src]:not([src=""])) .product-lbl{display:none}
+.product-info{padding:22px 24px 26px}
+.product-info h3{font-size:17px;font-weight:600;color:var(--g900);margin-bottom:8px}
+.product-info p{font-size:13.5px;color:var(--tmid);line-height:1.65;margin-bottom:16px}
+.product-cta{font-size:13px;font-weight:600;color:var(--g700);text-decoration:none;letter-spacing:.2px}
+.product-cta:hover{color:var(--g500)}
 .team-card{border:1px solid var(--border);border-radius:15px;overflow:hidden;transition:transform .2s,box-shadow .2s}
 .team-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(26,107,60,.09)}
-.team-photo{width:100%;aspect-ratio:1;max-height:195px;background:#DDE8DF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;position:relative;overflow:hidden;cursor:pointer}
-.team-photo input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;z-index:3}
-.team-photo svg{opacity:.28;pointer-events:none}
-.team-photo-lbl{font-size:10.5px;color:var(--tmid);letter-spacing:.4px;text-align:center;padding:0 10px;pointer-events:none}
+.team-photo{width:100%;aspect-ratio:1;max-height:195px;background:#DDE8DF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;position:relative;overflow:hidden}
+.team-photo svg{opacity:.28}
+.team-photo-lbl{font-size:10.5px;color:var(--tmid);letter-spacing:.4px;text-align:center;padding:0 10px}
 .team-photo img.uploaded{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;display:none}
 .team-photo img.uploaded[src]:not([src=""]){display:block}
-.team-photo-overlay{position:absolute;inset:0;background:rgba(26,107,60,.62);opacity:0;display:flex;align-items:center;justify-content:center;transition:opacity .2s;pointer-events:none;z-index:1}
-.team-card:hover .team-photo-overlay{opacity:1}
-.team-photo-overlay span{color:#fff;font-size:12.5px;font-weight:600;letter-spacing:.5px}
+.team-photo:has(img.uploaded[src]:not([src=""])) svg,
+.team-photo:has(img.uploaded[src]:not([src=""])) .team-photo-lbl{display:none}
 .team-info{padding:16px}
 .team-info h3{font-size:13.5px;font-weight:600;color:var(--g900);margin-bottom:3px;line-height:1.35}
 .team-role{font-size:10.5px;color:var(--g600);font-weight:600;letter-spacing:.4px;text-transform:uppercase;margin-bottom:9px;margin-top:3px}
@@ -296,7 +337,9 @@ footer{background:var(--g900);border-top:1px solid rgba(108,202,144,.1);padding:
     <li><a href="#services">Services</a></li>
     <li><a href="#track">Track Record</a></li>
     <li><a href="#paygops">Technology</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
     <li><a href="#team">Team</a></li>
+    <li><a href="#shop">Shop</a></li>
     <li><a href="#contact" class="nav-cta">Contact Us</a></li>
   </ul>
   <button class="hamburger" id="hbg" aria-label="Menu"><span></span><span></span><span></span></button>
@@ -306,14 +349,16 @@ footer{background:var(--g900);border-top:1px solid rgba(108,202,144,.1);padding:
   <a href="#services" onclick="cm()">Services</a>
   <a href="#track" onclick="cm()">Track Record</a>
   <a href="#paygops" onclick="cm()">Technology</a>
+  <a href="gallery.html">Gallery</a>
   <a href="#team" onclick="cm()">Team</a>
+  <a href="#shop" onclick="cm()">Shop</a>
   <a href="#contact" onclick="cm()">Contact Us</a>
 </div>
 
 <!-- ── HERO — full visible background photo ── -->
 <section id="hero">
   <div class="hero-photo">
-    <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=1800&q=85" alt="Solar panels at sunset" loading="eager">
+    <img src="pictures/ph24.jpeg" alt="Solar panels at sunset" loading="eager">
   </div>
   <div class="hero-overlay"></div>
   <div class="hero-grid-lines"></div>
@@ -339,11 +384,28 @@ footer{background:var(--g900);border-top:1px solid rgba(108,202,144,.1);padding:
   <span class="marquee-item">Solar PV Design & Installation</span><span class="marquee-item">Battery Energy Storage</span><span class="marquee-item">Remote Monitoring</span><span class="marquee-item">EPC Services</span><span class="marquee-item">PayGops Functionality</span><span class="marquee-item">Energy Consultancy</span><span class="marquee-item">Lease-to-Own</span><span class="marquee-item">Hybrid Power Systems</span><span class="marquee-item">Solar PV Design & Installation</span><span class="marquee-item">Battery Energy Storage</span><span class="marquee-item">Remote Monitoring</span><span class="marquee-item">EPC Services</span><span class="marquee-item">PayGops Functionality</span><span class="marquee-item">Energy Consultancy</span><span class="marquee-item">Lease-to-Own</span><span class="marquee-item">Hybrid Power Systems</span>
 </div></div>
 
+<!-- ── GALLERY PREVIEW — teaser strip linking to full gallery ── -->
+<section id="gallery-preview">
+  <div class="gp-head">
+    <div>
+      <div class="sec-label">A Glimpse of Our Work</div>
+      <h2 class="sec-title">See YUHIK<br>projects in action.</h2>
+    </div>
+    <a href="gallery.html" class="btn-p">Explore More →</a>
+  </div>
+  <div class="gp-strip">
+    <div class="gp-thumb"><svg width="34" height="34" viewBox="0 0 52 52" fill="none"><rect x="6" y="10" width="40" height="30" rx="3" stroke="#9DB8A2" stroke-width="1.5"/><circle cx="16" cy="20" r="4" stroke="#9DB8A2" stroke-width="1.5"/><path d="M6 34l11-11 8 8 9-10 12 12" stroke="#9DB8A2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><img id="gpv0" src="pictures/ph21.jpeg" alt=""></div>
+    <div class="gp-thumb"><svg width="34" height="34" viewBox="0 0 52 52" fill="none"><rect x="6" y="10" width="40" height="30" rx="3" stroke="#9DB8A2" stroke-width="1.5"/><circle cx="16" cy="20" r="4" stroke="#9DB8A2" stroke-width="1.5"/><path d="M6 34l11-11 8 8 9-10 12 12" stroke="#9DB8A2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><img id="gpv1" src="pictures/ph23.jpeg" alt=""></div>
+    <div class="gp-thumb"><svg width="34" height="34" viewBox="0 0 52 52" fill="none"><rect x="6" y="10" width="40" height="30" rx="3" stroke="#9DB8A2" stroke-width="1.5"/><circle cx="16" cy="20" r="4" stroke="#9DB8A2" stroke-width="1.5"/><path d="M6 34l11-11 8 8 9-10 12 12" stroke="#9DB8A2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><img id="gpv2" src="pictures/ph8.jpeg" alt=""></div>
+    <div class="gp-thumb"><svg width="34" height="34" viewBox="0 0 52 52" fill="none"><rect x="6" y="10" width="40" height="30" rx="3" stroke="#9DB8A2" stroke-width="1.5"/><circle cx="16" cy="20" r="4" stroke="#9DB8A2" stroke-width="1.5"/><path d="M6 34l11-11 8 8 9-10 12 12" stroke="#9DB8A2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><img id="gpv3" src="pictures/ph1.jpeg" alt=""></div>
+  </div>
+</section>
+
 <!-- ── ABOUT — photo banner header ── -->
 <section id="about">
   <!-- Section header with background photo -->
   <div class="sec-header-photo shp-white">
-    <div class="shp-img"><img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=1400&q=75" alt="Wind and solar energy landscape" loading="lazy"></div>
+    <div class="shp-img"><img src="pictures/ph23.jpeg" alt="Wind and solar energy landscape" loading="lazy"></div>
     <div class="shp-overlay"></div>
     <div class="shp-content">
       <div class="sec-label">Who We Are</div>
@@ -354,7 +416,7 @@ footer{background:var(--g900);border-top:1px solid rgba(108,202,144,.1);padding:
   <!-- About body grid -->
   <div class="about-grid">
     <div class="about-photo reveal">
-      <img src="https://images.unsplash.com/photo-1521618755572-156ae0cdd74d?w=800&q=80" alt="Solar field Nigeria" loading="lazy">
+      <img src="pictures/ph23.jpeg" alt="Solar field Nigeria" loading="lazy">
       <div class="about-badge">
         <div class="about-badge-num">300<span style="color:var(--gold)">+</span></div>
         <div class="about-badge-lbl">Systems Deployed</div>
@@ -373,7 +435,7 @@ footer{background:var(--g900);border-top:1px solid rgba(108,202,144,.1);padding:
 <!-- ── SERVICES — photo banner header ── -->
 <section id="services">
   <div class="sec-header-photo shp-dark">
-    <div class="shp-img"><img src="https://images.unsplash.com/photo-1613665813446-82a78c468a1d?w=1400&q=75" alt="Solar panel array" loading="lazy"></div>
+    <div class="shp-img"><img src="pictures/ph10.jpeg" alt="Solar panel array" loading="lazy"></div>
     <div class="shp-overlay"></div>
     <div class="shp-content">
       <div class="sec-label">What We Do</div>
@@ -514,7 +576,7 @@ footer{background:var(--g900);border-top:1px solid rgba(108,202,144,.1);padding:
 <!-- ── TRACK RECORD — photo banner header ── -->
 <section id="track">
   <div class="sec-header-photo shp-mid">
-    <div class="shp-img"><img src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?w=1400&q=75" alt="Solar farm aerial view" loading="lazy"></div>
+    <div class="shp-img"><img src="pictures/ph11.jpeg" alt="Solar farm aerial view" loading="lazy"></div>
     <div class="shp-overlay"></div>
     <div class="shp-content">
       <div class="sec-label">Proven Performance</div>
@@ -525,7 +587,7 @@ footer{background:var(--g900);border-top:1px solid rgba(108,202,144,.1);padding:
   <div class="track-content">
     <div class="track-grid">
       <div class="track-card featured reveal">
-        <img class="tc-img" src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=1000&q=80" alt="Community solar deployment" loading="lazy" style="height:210px">
+        <img class="tc-img" src="pictures/ph22.jpeg" alt="Community solar deployment" loading="lazy" style="height:210px">
         <div class="tc-body">
           <div class="tc-stat">300+</div>
           <h3>Mass-Scale Deployment — Transformative Impact</h3>
@@ -534,7 +596,7 @@ footer{background:var(--g900);border-top:1px solid rgba(108,202,144,.1);padding:
         </div>
       </div>
       <div class="track-card reveal">
-        <img class="tc-img" src="https://images.unsplash.com/photo-1548337138-e87d889cc369?w=600&q=80" alt="Solar installation" loading="lazy" style="height:160px">
+        <img class="tc-img" src="pictures/ph14.jpeg" alt="Solar installation" loading="lazy" style="height:160px">
         <div class="tc-body">
           <div class="tc-stat">24/7</div>
           <h3>Remote Monitoring Coverage</h3>
@@ -543,7 +605,7 @@ footer{background:var(--g900);border-top:1px solid rgba(108,202,144,.1);padding:
         </div>
       </div>
       <div class="track-card reveal">
-        <img class="tc-img" src="https://images.unsplash.com/photo-1560179707-f14e90ef3623?w=600&q=80" alt="Energy access community" loading="lazy" style="height:160px">
+        <img class="tc-img" src="pictures/ph16.jpeg" alt="Energy access community" loading="lazy" style="height:160px">
         <div class="tc-body">
           <div class="tc-stat">0₦</div>
           <h3>Barrier to Entry</h3>
@@ -558,7 +620,7 @@ footer{background:var(--g900);border-top:1px solid rgba(108,202,144,.1);padding:
 <!-- ── PAYGOPS — photo banner header ── -->
 <section id="paygops">
   <div class="sec-header-photo shp-dark">
-    <div class="shp-img"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1400&q=75" alt="Technology dashboard" loading="lazy"></div>
+    <div class="shp-img"><img src="pictures/ph24.jpeg" alt="Technology dashboard" loading="lazy"></div>
     <div class="shp-overlay"></div>
     <div class="shp-content">
       <div class="sec-label">Technology Edge</div>
@@ -602,7 +664,7 @@ footer{background:var(--g900);border-top:1px solid rgba(108,202,144,.1);padding:
 
 <!-- ── TAGLINE BREAK ── -->
 <div class="tagline-break">
-  <div class="tl-img"><img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=1400&q=75" alt="Solar panels at dusk" loading="lazy"></div>
+  <div class="tl-img"><img src="pictures/ph18.jpeg" alt="Solar panels at dusk" loading="lazy"></div>
   <div class="tl-overlay"></div>
   <div class="tl-content">
     <blockquote>"We watch your power so you can watch your business."</blockquote>
@@ -613,7 +675,7 @@ footer{background:var(--g900);border-top:1px solid rgba(108,202,144,.1);padding:
 <!-- ── WHY CHOOSE — photo banner header ── -->
 <section id="why">
   <div class="sec-header-photo shp-white">
-    <div class="shp-img"><img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1400&q=75" alt="Nigerian business success" loading="lazy"></div>
+    <div class="shp-img"><img src="pictures/ph13.jpeg" alt="Nigerian business success" loading="lazy"></div>
     <div class="shp-overlay"></div>
     <div class="shp-content">
       <div class="sec-label">Why YUHIK</div>
@@ -647,15 +709,80 @@ footer{background:var(--g900);border-top:1px solid rgba(108,202,144,.1);padding:
   <div class="team-content">
     <span class="team-sec-lbl">Management</span>
     <div class="team-grid">
-      <div class="team-card reveal"><div class="team-photo"><svg width="52" height="52" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="20" r="11" stroke="#9DB8A2" stroke-width="1.5"/><path d="M6 48c0-11.05 8.95-20 20-20s20 8.95 20 20" stroke="#9DB8A2" stroke-width="1.5" stroke-linecap="round"/></svg><span class="team-photo-lbl">Upload Photo</span><img class="uploaded" id="tp0" src="pictures/one.png" alt="one"><div class="team-photo-overlay"><span>+ Add Photo</span></div><input type="file" accept="image/*" onchange="setTeamPhoto(event,'tp0')"></div><div class="team-info"><h3>Mustapha Moshood Adekola</h3><div class="team-role">Chief Executive Officer</div><span class="team-dept">Management</span></div></div>
-      <div class="team-card reveal"><div class="team-photo"><svg width="52" height="52" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="20" r="11" stroke="#9DB8A2" stroke-width="1.5"/><path d="M6 48c0-11.05 8.95-20 20-20s20 8.95 20 20" stroke="#9DB8A2" stroke-width="1.5" stroke-linecap="round"/></svg><span class="team-photo-lbl">Upload Photo</span><img class="uploaded" id="tp1" src="pictures/six.jpeg" alt="six"><div class="team-photo-overlay"><span>+ Add Photo</span></div><input type="file" accept="image/*" onchange="setTeamPhoto(event,'tp1')"></div><div class="team-info"><h3>Alabi Babatunde Joseph</h3><div class="team-role">Project Manager</div><span class="team-dept">Management</span></div></div>
-      <div class="team-card reveal"><div class="team-photo"><svg width="52" height="52" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="20" r="11" stroke="#9DB8A2" stroke-width="1.5"/><path d="M6 48c0-11.05 8.95-20 20-20s20 8.95 20 20" stroke="#9DB8A2" stroke-width="1.5" stroke-linecap="round"/></svg><span class="team-photo-lbl">Upload Photo</span><img class="uploaded" id="tp2" src="pictures/four.png" alt="four"><div class="team-photo-overlay"><span>+ Add Photo</span></div><input type="file" accept="image/*" onchange="setTeamPhoto(event,'tp2')"></div><div class="team-info"><h3>Mrs. Fagbemi Ayobami</h3><div class="team-role">Sales &amp; Marketing</div><span class="team-dept">Management</span></div></div>
-      <div class="team-card reveal"><div class="team-photo"><svg width="52" height="52" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="20" r="11" stroke="#9DB8A2" stroke-width="1.5"/><path d="M6 48c0-11.05 8.95-20 20-20s20 8.95 20 20" stroke="#9DB8A2" stroke-width="1.5" stroke-linecap="round"/></svg><span class="team-photo-lbl">Upload Photo</span><img class="uploaded" id="tp3" src="pictures/three.png" alt="three"><div class="team-photo-overlay"><span>+ Add Photo</span></div><input type="file" accept="image/*" onchange="setTeamPhoto(event,'tp3')"></div><div class="team-info"><h3>Miss Shefia Abdulahmeed</h3><div class="team-role">Customer Success</div><span class="team-dept">Management</span></div></div>
+      <div class="team-card reveal"><div class="team-photo"><svg width="52" height="52" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="20" r="11" stroke="#9DB8A2" stroke-width="1.5"/><path d="M6 48c0-11.05 8.95-20 20-20s20 8.95 20 20" stroke="#9DB8A2" stroke-width="1.5" stroke-linecap="round"/></svg><span class="team-photo-lbl">Upload Photo</span><img class="uploaded" id="tp0" src="pictures/one.png" alt="one"></div><div class="team-info"><h3>Mustapha Moshood Adekola</h3><div class="team-role">Chief Executive Officer</div><span class="team-dept">Management</span></div></div>
+      <div class="team-card reveal"><div class="team-photo"><svg width="52" height="52" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="20" r="11" stroke="#9DB8A2" stroke-width="1.5"/><path d="M6 48c0-11.05 8.95-20 20-20s20 8.95 20 20" stroke="#9DB8A2" stroke-width="1.5" stroke-linecap="round"/></svg><span class="team-photo-lbl">Upload Photo</span><img class="uploaded" id="tp1" src="pictures/six.jpeg" alt=""></div><div class="team-info"><h3>Alabi Babatunde Joseph</h3><div class="team-role">Project Manager</div><span class="team-dept">Management</span></div></div>
+      <div class="team-card reveal"><div class="team-photo"><svg width="52" height="52" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="20" r="11" stroke="#9DB8A2" stroke-width="1.5"/><path d="M6 48c0-11.05 8.95-20 20-20s20 8.95 20 20" stroke="#9DB8A2" stroke-width="1.5" stroke-linecap="round"/></svg><span class="team-photo-lbl">Upload Photo</span><img class="uploaded" id="tp2" src="pictures/four.png" alt=""></div><div class="team-info"><h3>Mrs. Fagbemi Ayobami</h3><div class="team-role">Sales &amp; Marketing</div><span class="team-dept">Management</span></div></div>
+      <div class="team-card reveal"><div class="team-photo"><svg width="52" height="52" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="20" r="11" stroke="#9DB8A2" stroke-width="1.5"/><path d="M6 48c0-11.05 8.95-20 20-20s20 8.95 20 20" stroke="#9DB8A2" stroke-width="1.5" stroke-linecap="round"/></svg><span class="team-photo-lbl">Upload Photo</span><img class="uploaded" id="tp3" src="pictures/three.png" alt=""></div><div class="team-info"><h3>Miss Shefia Abdulahmeed</h3><div class="team-role">Customer Success</div><span class="team-dept">Management</span></div></div>
     </div>
     <span class="team-sec-lbl">Engineering &amp; Execution</span>
     <div class="team-grid">
-      <div class="team-card reveal"><div class="team-photo"><svg width="52" height="52" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="20" r="11" stroke="#9DB8A2" stroke-width="1.5"/><path d="M6 48c0-11.05 8.95-20 20-20s20 8.95 20 20" stroke="#9DB8A2" stroke-width="1.5" stroke-linecap="round"/></svg><span class="team-photo-lbl">Upload Photo</span><img class="uploaded" id="tp4" src="pictures/five.png" alt="five"><div class="team-photo-overlay"><span>+ Add Photo</span></div><input type="file" accept="image/*" onchange="setTeamPhoto(event,'tp4')"></div><div class="team-info"><h3>Engr. George Adeolu</h3><div class="team-role">Design Engineer</div><span class="team-dept">Engineering</span></div></div>
-      <div class="team-card reveal"><div class="team-photo"><svg width="52" height="52" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="20" r="11" stroke="#9DB8A2" stroke-width="1.5"/><path d="M6 48c0-11.05 8.95-20 20-20s20 8.95 20 20" stroke="#9DB8A2" stroke-width="1.5" stroke-linecap="round"/></svg><span class="team-photo-lbl">Upload Photo</span><img class="uploaded" id="tp5" src="pictures/two.jpeg" alt="two"><div class="team-photo-overlay"><span>+ Add Photo</span></div><input type="file" accept="image/*" onchange="setTeamPhoto(event,'tp5')"></div><div class="team-info"><h3>Arc. Mustapha Damilola</h3><div class="team-role">Civil Works</div><span class="team-dept">Engineering</span></div></div>
+      <div class="team-card reveal"><div class="team-photo"><svg width="52" height="52" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="20" r="11" stroke="#9DB8A2" stroke-width="1.5"/><path d="M6 48c0-11.05 8.95-20 20-20s20 8.95 20 20" stroke="#9DB8A2" stroke-width="1.5" stroke-linecap="round"/></svg><span class="team-photo-lbl">Upload Photo</span><img class="uploaded" id="tp4" src="pictures/five.png" alt=""></div><div class="team-info"><h3>Engr. George Adeolu</h3><div class="team-role">Design Engineer</div><span class="team-dept">Engineering</span></div></div>
+      <div class="team-card reveal"><div class="team-photo"><svg width="52" height="52" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="20" r="11" stroke="#9DB8A2" stroke-width="1.5"/><path d="M6 48c0-11.05 8.95-20 20-20s20 8.95 20 20" stroke="#9DB8A2" stroke-width="1.5" stroke-linecap="round"/></svg><span class="team-photo-lbl">Upload Photo</span><img class="uploaded" id="tp5" src="pictures/two.jpeg" alt=""></div><div class="team-info"><h3>Arc. Mustapha Damilola</h3><div class="team-role">Civil Works</div><span class="team-dept">Engineering</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SHOP — power system components ── -->
+<section id="shop">
+  <div class="sec-header-photo shp-mid">
+    <div class="shp-img"><img src="pictures/ph10.jpeg" alt="Solar and battery components" loading="lazy"></div>
+    <div class="shp-overlay"></div>
+    <div class="shp-content">
+      <div class="sec-label">Power System Components</div>
+      <h2 class="sec-title">Quality Parts for<br>Every Power Project</h2>
+      <p class="sec-body">Sourced from trusted manufacturers and matched to your system's needs — from single panels to full hybrid installations.</p>
+    </div>
+  </div>
+  <div class="shop-content">
+    <div class="product-grid">
+      <div class="product-card reveal">
+        <div class="product-photo"><svg width="44" height="44" viewBox="0 0 52 52" fill="none"><rect x="6" y="10" width="40" height="30" rx="3" stroke="#9DB8A2" stroke-width="1.5"/><circle cx="16" cy="20" r="4" stroke="#9DB8A2" stroke-width="1.5"/><path d="M6 34l11-11 8 8 9-10 12 12" stroke="#9DB8A2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="product-lbl">Add Photo via Code</span><img id="prod0" src="pictures/ph21.jpeg" alt=""></div>
+        <div class="product-info">
+          <h3>Solar Panels</h3>
+          <p>Monocrystalline and polycrystalline PV modules in a range of wattages for residential, commercial, and industrial arrays.</p>
+          <a href="#contact" class="product-cta">Request Quote →</a>
+        </div>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-photo"><svg width="44" height="44" viewBox="0 0 52 52" fill="none"><rect x="6" y="10" width="40" height="30" rx="3" stroke="#9DB8A2" stroke-width="1.5"/><circle cx="16" cy="20" r="4" stroke="#9DB8A2" stroke-width="1.5"/><path d="M6 34l11-11 8 8 9-10 12 12" stroke="#9DB8A2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="product-lbl">Add Photo via Code</span><img id="prod1" src="pictures/ph3.jpeg" alt=""></div>
+        <div class="product-info">
+          <h3>Lithium Batteries</h3>
+          <p>Long-cycle-life battery banks for solar and hybrid storage, built for daily deep-cycle use and years of dependable backup.</p>
+          <a href="#contact" class="product-cta">Request Quote →</a>
+        </div>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-photo"><svg width="44" height="44" viewBox="0 0 52 52" fill="none"><rect x="6" y="10" width="40" height="30" rx="3" stroke="#9DB8A2" stroke-width="1.5"/><circle cx="16" cy="20" r="4" stroke="#9DB8A2" stroke-width="1.5"/><path d="M6 34l11-11 8 8 9-10 12 12" stroke="#9DB8A2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="product-lbl">Add Photo via Code</span><img id="prod2" src="pictures/ph8.jpeg" alt=""></div>
+        <div class="product-info">
+          <h3>Inverters</h3>
+          <p>Pure sine-wave and hybrid inverters sized for homes, offices, and industrial loads — grid-tied or fully off-grid.</p>
+          <a href="#contact" class="product-cta">Request Quote →</a>
+        </div>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-photo"><svg width="44" height="44" viewBox="0 0 52 52" fill="none"><rect x="6" y="10" width="40" height="30" rx="3" stroke="#9DB8A2" stroke-width="1.5"/><circle cx="16" cy="20" r="4" stroke="#9DB8A2" stroke-width="1.5"/><path d="M6 34l11-11 8 8 9-10 12 12" stroke="#9DB8A2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="product-lbl">Add Photo via Code</span><img id="prod3" src="" alt=""></div>
+        <div class="product-info">
+          <h3>Charge Controllers</h3>
+          <p>MPPT and PWM controllers that regulate panel output and protect batteries from over-charge and deep discharge.</p>
+          <a href="#contact" class="product-cta">Request Quote →</a>
+        </div>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-photo"><svg width="44" height="44" viewBox="0 0 52 52" fill="none"><rect x="6" y="10" width="40" height="30" rx="3" stroke="#9DB8A2" stroke-width="1.5"/><circle cx="16" cy="20" r="4" stroke="#9DB8A2" stroke-width="1.5"/><path d="M6 34l11-11 8 8 9-10 12 12" stroke="#9DB8A2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="product-lbl">Add Photo via Code</span><img id="prod4" src="pictures/ph23.jpeg" alt=""></div>
+        <div class="product-info">
+          <h3>Mounting &amp; Racking Structures</h3>
+          <p>Roof, ground-mount, and pole racking systems engineered for Nigerian weather and long-term structural integrity.</p>
+          <a href="#contact" class="product-cta">Request Quote →</a>
+        </div>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-photo"><svg width="44" height="44" viewBox="0 0 52 52" fill="none"><rect x="6" y="10" width="40" height="30" rx="3" stroke="#9DB8A2" stroke-width="1.5"/><circle cx="16" cy="20" r="4" stroke="#9DB8A2" stroke-width="1.5"/><path d="M6 34l11-11 8 8 9-10 12 12" stroke="#9DB8A2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="product-lbl">Add Photo via Code</span><img id="prod5" src="" alt=""></div>
+        <div class="product-info">
+          <h3>Cables &amp; Accessories</h3>
+          <p>Solar-rated cabling, connectors, combiner boxes, breakers, and surge protection for safe, code-compliant installs.</p>
+          <a href="#contact" class="product-cta">Request Quote →</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -663,7 +790,7 @@ footer{background:var(--g900);border-top:1px solid rgba(108,202,144,.1);padding:
 <!-- ── CONTACT — photo banner header ── -->
 <section id="contact">
   <div class="contact-header">
-    <div class="ch-img"><img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=1400&q=75" alt="Solar energy Nigeria" loading="lazy"></div>
+    <div class="ch-img"><img src="pictures/ph12.jpeg" alt="Solar energy Nigeria" loading="lazy"></div>
     <div class="ch-overlay"></div>
     <div class="ch-content">
       <div class="sec-label">Get In Touch</div>
@@ -686,8 +813,8 @@ footer{background:var(--g900);border-top:1px solid rgba(108,202,144,.1);padding:
           <div class="form-group"><label>First Name</label><input type="text" placeholder="John"></div>
           <div class="form-group"><label>Last Name</label><input type="text" placeholder="Doe"></div>
         </div>
-        <div class="form-group"><label>Email Address</label><input type="email" placeholder="info@yuhiklimited.com"></div>
-        <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+234 805 958 4088"></div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="john@example.com"></div>
+        <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+234 800 000 0000"></div>
         <div class="form-group"><label>Service Interest</label>
           <select><option value="">Select a service...</option><option>Solar PV Installation</option><option>Battery Energy Storage</option><option>EPC Project</option><option>Energy Consultancy</option><option>Lease-to-Own Programme</option><option>Remote Monitoring / PayGops</option></select>
         </div>
@@ -736,16 +863,6 @@ function uploadLogo(e){
 }
 
 // Team photo upload
-function setTeamPhoto(e,id){
-  const file=e.target.files[0]; if(!file) return;
-  const img=document.getElementById(id);
-  img.src=URL.createObjectURL(file);
-  img.style.display='block';
-  // hide placeholders in same card
-  const card=img.closest('.team-photo');
-  card.querySelectorAll('svg,.team-photo-lbl').forEach(el=>el.style.opacity='0');
-}
-
 // Scroll reveal
 const ro=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.1,rootMargin:'0px 0px -36px 0px'});
 document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
